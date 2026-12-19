@@ -1,8 +1,8 @@
-ivi-training
+#ivi-training
 
 Repository for C++ exercises and Git/Linux tasks to prepare for the IVI infotainment project.
 
-Structure
+##Structure
 
 Each exercise has its own folder and branch, merged through a Pull request.
 
