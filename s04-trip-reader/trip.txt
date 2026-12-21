@@ -1,0 +1,9 @@
+# Viaggio di prova
+# tempo_s velocita_kmh
+0 0
+10 35.5
+
+20 52
+30 abc
+40
+50 61.25
