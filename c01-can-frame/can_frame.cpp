@@ -2,6 +2,9 @@
 #include <array>
 #include <vector>
 #include <iostream>
+#include <iomanip>
+#include <sstream>
+#include <string>
 
 struct CanFrame {
     uint16_t id;
@@ -16,6 +19,17 @@ bool isValid(const CanFrame& frame) {
         return true;
     }
 
+std::string toCandump(const CanFrame& frame){
+    std::ostringstream out;
+    out << std::hex << std::uppercase << std::setfill('0');
+    out << std::setw(3) << frame.id << "#";
+    for (int i = 0; i < frame.length; ++i) {
+        out << std::setw(2) << static_cast<int>(frame.data[i]);
+    }
+    std::string text = out.str();
+    return text;
+}
+
 int main() {
     std::vector<CanFrame> canFrames {
         {0x100, 2, {0xFC, 0x21}},
@@ -25,9 +39,11 @@ int main() {
         {0x00A, 3, {0xA, 0x00, 0xFF}},
         {0x100, 9, {0x01}}
     };
-    for (const auto& frame : canFrames) { // frame > isValid > CanFrames
+    for (const auto& frame : canFrames) {
         if (!isValid(frame)) {
             std::cerr << "Trama scartata: id=" << frame.id << " length=" << static_cast<int>(frame.length) << "\n";
+        }else{
+            std::cout << toCandump(frame) << "\n";
         }
     }
 
