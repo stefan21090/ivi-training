@@ -13,10 +13,10 @@ struct CanFrame {
 };
 
 bool isValid(const CanFrame& frame) {
-        if (frame.length > 8 || frame.id > 0x7FF) {
-            return false;
-        }
-        return true;
+    if (frame.length > 8 || frame.id > 0x7FF) {
+        return false;
+    }
+    return true;
     }
 
 std::string toCandump(const CanFrame& frame){
@@ -28,6 +28,15 @@ std::string toCandump(const CanFrame& frame){
     }
     std::string text = out.str();
     return text;
+}
+
+bool appendByte(CanFrame& frame, uint8_t byte) {
+    if (frame.length == 8){
+        return false;
+    }
+    frame.data[frame.length] = byte;
+    frame.length++;
+    return true;
 }
 
 int main() {
@@ -46,6 +55,13 @@ int main() {
             std::cout << toCandump(frame) << "\n";
         }
     }
-
+    CanFrame txFrame{0x200, 0, {}};
+    std::vector<uint8_t> bytesToAppend {0xDE, 0xAD, 0xBE, 0xEF, 0x01, 0x02, 0x03, 0x04, 0x05};
+    for (const auto& byte : bytesToAppend) {
+        if (!appendByte(txFrame, byte)) {
+            std::cerr << "Byte rifiutato: trama piena\n";
+        }
+    }
+    std::cout << toCandump(txFrame) << "\n";
     return 0;
 }
