@@ -17,7 +17,7 @@ bool isValid(const CanFrame& frame) {
         return false;
     }
     return true;
-    }
+}
 
 std::string toCandump(const CanFrame& frame){
     std::ostringstream out;
@@ -31,7 +31,7 @@ std::string toCandump(const CanFrame& frame){
 }
 
 bool appendByte(CanFrame& frame, uint8_t byte) {
-    if (frame.length == 8){
+    if (frame.length >= 8){
         return false;
     }
     frame.data[frame.length] = byte;
