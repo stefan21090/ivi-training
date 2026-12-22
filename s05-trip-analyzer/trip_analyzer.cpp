@@ -1,5 +1,6 @@
 #include <iostream>
 #include <vector>
+#include <iomanip>
 
 struct Sample {
     double time_s;
@@ -53,27 +54,29 @@ public:
         return over_limit_count;
     }
 
-private:                        // accessibile solo dentro la classe
-    std::vector<Sample> samples_;   // vettore di campioni
-    double limit_kmh_;         // limite di velocità
+private:                            // accessibile solo dentro la classe
+    std::vector<Sample> samples_;   // vettore di campioni accettati
+    double limit_kmh_;              // limite di velocità
 };
 
-int main (){
-    TripAnalyzer analyzer(50.0);   // crea un oggetto TripAnalyzer con limite di velocità 50 km/h
-    TripAnalyzer analyzer2(100.0);
+int main() {
+    std::vector<Sample> samples = { //vettore di campioni grezzi
+        {0, 0}, {10, 35.5}, {20, 52}, {30, -5}, {40, 61.25}, {50, 50}
+    };
 
-    analyzer.add({0.0, 10.0});
-    analyzer.add({10.0, 50.0});
-    analyzer.add({20.0, 60.0});
-    analyzer.add({30.0, -5.0});
-    std::cout << "Numero di campioni: " << analyzer.count() << "\n";
-    std::cout << "Velocità massima: " << analyzer.maxSpeed() << "\n";
-    std::cout << "Velocità media: " << analyzer.averageSpeed() << "\n";
-    std::cout << "Numero di campioni sopra il limite: " << analyzer.overLimitCount() << "\n";
+    TripAnalyzer analyzer(50.0);
 
-    std::cout << "Numero di campioni: " << analyzer2.count() << "\n";
-    std::cout << "Velocità massima: " << analyzer2.maxSpeed() << "\n";
-    std::cout << "Velocità media: " << analyzer2.averageSpeed() << "\n";
-    std::cout << "Numero di campioni sopra il limite: " << analyzer2.overLimitCount() << "\n";
+    for (const auto& sample : samples) { // samples > add > samples_
+        if (!analyzer.add(sample)) {
+            std::cerr << "Campione scartato: t=" << sample.time_s << " v=" << sample.speed_kmh << "\n";
+        } //rifiuto
+    }
+
+    std::cout << std::fixed << std::setprecision(2);
+    std::cout << "Campioni: " << analyzer.count() << "\n";
+    std::cout << "Massimo: " << analyzer.maxSpeed() << " km/h\n";
+    std::cout << "Media: " << analyzer.averageSpeed() << " km/h\n";
+    std::cout << "Oltre il limite: " << analyzer.overLimitCount() << "\n";
+
     return 0;
 }
