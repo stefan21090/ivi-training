@@ -45,6 +45,11 @@ void writeSpeed (CanFrame& frame, double speed_kmh) {
     frame.data[1] = static_cast<uint8_t>((rawSpeed >> 8) & 0xFF); // Upper byte
 }
 
+double readSpeed(const CanFrame& frame) {
+    std::uint16_t rawSpeed = static_cast<std::uint16_t>(frame.data[0]) | (static_cast<std::uint16_t>(frame.data[1]) << 8); // Combine lower and upper bytes
+    return rawSpeed * factor;
+}
+
 int main() {
     std::vector<double> speeds = { 0, 0.29, 87, -5, 130.55, 300, 320 };
     CanFrame frame {0x100, 2, {0}};
@@ -52,9 +57,9 @@ int main() {
     for (const auto& speed : speeds) {
         if (isValidSpeed(speed)) {
             std::cout << "Velocita: " << speed << " km/h -> grezzo " << speedToRaw(speed) << "\n";
-            //CanFrame frame {0x100, 2, {0}};
             writeSpeed(frame, speed);
             std::cout << "Trama: " << toCandump(frame) << "\n";
+            std::cout << "Decodifica: " << readSpeed(frame) << " km/h\n";
         } else {
             std::cerr << "Velocita scartata: " << speed << "\n";
         }
