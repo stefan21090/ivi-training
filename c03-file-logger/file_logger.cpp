@@ -26,6 +26,10 @@ public:
         std::fputs("\n", file_);
         return true;
     }
+
+    FileLogger(const FileLogger&) = delete; // Disabilita il costruttore di copia
+    FileLogger& operator=(const FileLogger&) = delete;
+
     private:
         const std::string path_;
         std::FILE* file_;
