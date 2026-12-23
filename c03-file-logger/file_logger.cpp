@@ -1,6 +1,7 @@
 #include <iostream>
 #include <cstdio>
 #include <string>
+#include <vector>
 
 class FileLogger {
 public:
@@ -17,10 +18,32 @@ public:
             std::cout << "Chiuso: " << path_ << "\n";
         }
     }
+    bool write(const std::string& line){
+        if(!file_){
+            return false;
+        }
+        std::fputs(line.c_str(), file_);
+        std::fputs("\n", file_);
+        return true;
+    }
     private:
         const std::string path_;
         std::FILE* file_;
 };
+
+bool saveFrames(const std::string& path, const std::vector<std::string>& frames){
+    FileLogger logger(path);
+    for(const auto& frame : frames){
+        if(frame.empty()){
+            std::cerr << "Trama vuota: salvataggio interrotto\n";
+            return false;
+        }
+        if(!logger.write(frame)){
+            return false;
+        }
+    }
+    return true;
+}
 
 int main() {
     {
@@ -29,5 +52,17 @@ int main() {
     }
     std::cout << "Fuori dal blocco\n";
     FileLogger logger("cartella_inesistente/can.log");
+    std::vector<std::string> frames = {"100#FC21", "200#DEAD"};
+    if(saveFrames("build/completo.log", frames)){
+        std::cout << "Salvataggio completo\n";
+    }else{
+        std::cout << "Salvataggio non completo\n";
+    }
+    std::vector<std::string> frames2 = {"100#FC21", "", "200#DEAD"};
+    if(saveFrames("build/interrotto.log", frames2)){
+        std::cout << "Salvataggio completo\n";
+    }else{
+        std::cout << "Salvataggio non completo\n";
+    }
     return 0;
 }
