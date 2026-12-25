@@ -1,5 +1,7 @@
 #include <iostream>
 #include <string>
+#include <vector>
+#include <memory>
 
 class Ecu {
 public:
@@ -49,6 +51,15 @@ int main() {
         printStatus(motore);
         printStatus(carrozzeria);
         std::cout << "Ultima riga del blocco\n";
+    }
+    {
+        std::vector <std::unique_ptr<Ecu>> ecus;
+        ecus.push_back(std::make_unique<EngineEcu>(900));
+        ecus.push_back(std::make_unique<BodyEcu>(0));
+        for (const auto& ecu : ecus) {
+            printStatus(*ecu);
+        }
+        std::cout << "Ultima riga del vettore\n";
     }
     return 0;
 }
