@@ -2,6 +2,7 @@
 #include <string>
 #include <vector>
 #include <memory>
+#include <utility>
 
 class Ecu {
 public:
@@ -59,6 +60,20 @@ void printStatus(const Ecu& ecu) {
     std::cout << ecu.status() << "\n";
 }
 
+class EcuNetwork {
+    public:
+    void add(std::unique_ptr<Ecu> ecu){
+        ecus_.push_back(std::move(ecu));
+    }
+    void printAll() const{
+        for(const auto& ecu : ecus_){
+            printStatus(*ecu);
+        }
+    }
+    private:
+    std::vector <std::unique_ptr<Ecu>> ecus_;
+};
+
 int main() {
     {
         EngineEcu motore(2450);
@@ -75,6 +90,17 @@ int main() {
             printStatus(*ecu);
         }
         std::cout << "Ultima riga del vettore\n";
+    }
+    {
+        EcuNetwork network;
+        network.add(std::make_unique<EngineEcu>(3000)); //consegno alla rete il puntatore
+        auto climate = std::make_unique<ClimateEcu>(21);
+        network.add(std::move(climate));
+        if(!climate){
+            std::cout << "climate: vuoto dopo lo spostamento\n";
+        }
+        network.printAll();
+        std::cout << "Ultima riga della rete\n";
     }
     return 0;
 }
