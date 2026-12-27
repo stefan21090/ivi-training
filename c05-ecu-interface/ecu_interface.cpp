@@ -40,6 +40,21 @@ class BodyEcu : public Ecu {
     int OpenDoors_;
 };
 
+class ClimateEcu : public Ecu {
+    public:
+    explicit ClimateEcu (int temperature) : temperature_(temperature) {}
+
+    std::string status() const override {
+        std::string text = "Abitacolo: " + std::to_string(temperature_) + " gradi";
+        return text;
+    }
+    ~ClimateEcu() {
+        std::cout << "Spenta: clima\n";
+    }
+    private:
+    int temperature_;
+};
+
 void printStatus(const Ecu& ecu) {
     std::cout << ecu.status() << "\n";
 }
