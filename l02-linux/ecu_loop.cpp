@@ -2,6 +2,8 @@
 #include <thread>
 #include <chrono>
 #include <csignal>
+#include <cstdlib>
+#include <sstream>
 
 class Ecu {
 public:
@@ -19,8 +21,24 @@ void onStop(int) {
     g_running = 0;
 }
 
+int readPeriod(){
+    const char* text = std::getenv("ECU_PERIOD_MS");
+    if (text == nullptr ) {
+        return 500;
+    }
+    std::istringstream flusso(text);
+    int var=0;
+    if (flusso >> var && var >= 100 && var <=5000) {
+        return var;
+    }else {
+        std::cerr << "ECU_PERIOD_MS non valida: uso 500 ms\n";
+        return 500;
+    }
+    return 0;
+}
+
 int main () {
-    const int periodo=500;
+    const int periodo=readPeriod();
     std::signal(SIGINT, onStop);
     std::signal(SIGTERM, onStop);
     Ecu centralina;
