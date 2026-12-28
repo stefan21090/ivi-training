@@ -1,6 +1,7 @@
+#pragma once
+
 #include "can_frame.h"
 
-#pragma once
 #include <cstdint>
 
 bool isValidSpeed( double speed_kmh );
