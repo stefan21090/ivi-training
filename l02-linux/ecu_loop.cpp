@@ -34,7 +34,6 @@ int readPeriod(){
         std::cerr << "ECU_PERIOD_MS non valida: uso 500 ms\n";
         return 500;
     }
-    return 0;
 }
 
 int main () {
