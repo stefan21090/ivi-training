@@ -10,6 +10,8 @@ Each exercise has its own folder and branch, merged through a Pull request.
 
 - c01-* – c05-*: CAN frame, signal encoding, RAII, ECU interface.
 
+- c06-multi-file/: headers, sources, static library, CMake.
+
 - l02-linux/: permissions, signals, environment variables.
 
 - PROJECT_STATUS.md: Training progress.
