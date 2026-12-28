@@ -6,11 +6,11 @@ Repository for C++ exercises and Git/Linux tasks to prepare for the IVI infotain
 
 Each exercise has its own folder and branch, merged through a Pull request.
 
-s01-args/ – s05-*: C++ basics.
+s01-* – s05-*: arguments, functions, vectors, files, first class.
 
-c01-* – c11-*: CAN, RAII, threads and more.
+c01-* – c05-*: CAN frame, signal encoding, RAII, ECU interface.
 
-g*/ and l*/: Git and Linux exercises.
+l02-linux/: permissions, signals, environment variables.
 
 PROJECT_STATUS.md: Training progress.
 
