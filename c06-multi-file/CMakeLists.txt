@@ -7,8 +7,13 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 
 add_compile_options(-Wall -Wextra -Wpedantic)
+option(USE_ASAN "Build with sanitizers" OFF)
+if(USE_ASAN)
+    add_compile_options(-fsanitize=address,undefined -fno-sanitize-recover=all)
+    add_link_options(-fsanitize=address,undefined)
+endif()
 
-add_library(vehicle STATIC src/can_frame.cpp src/speed_signal.cpp src/average_speed.cpp)
+add_library(vehicle STATIC src/can_frame.cpp src/speed_signal.cpp src/average_speed.cpp src/startup_frames.cpp)
 target_include_directories(vehicle PUBLIC include)
 
 add_executable(frame_demo app/frame_demo.cpp)
@@ -29,6 +34,6 @@ FetchContent_MakeAvailable(googletest)
 enable_testing()
 include(GoogleTest)
 
-add_executable(vehicle_tests tests/can_frame_test.cpp tests/speed_signal_test.cpp tests/average_speed_test.cpp)
+add_executable(vehicle_tests tests/can_frame_test.cpp tests/speed_signal_test.cpp tests/average_speed_test.cpp tests/startup_frames_test.cpp)
 target_link_libraries(vehicle_tests PRIVATE vehicle GTest::gtest_main)
 gtest_discover_tests(vehicle_tests)
