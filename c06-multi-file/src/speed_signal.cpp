@@ -21,6 +21,9 @@ void writeSpeed (CanFrame& frame, double speed_kmh) {
     std::uint16_t rawSpeed = speedToRaw(speed_kmh);
     frame.data[0] = static_cast<uint8_t>(rawSpeed & 0xFF); // Lower byte
     frame.data[1] = static_cast<uint8_t>((rawSpeed >> 8) & 0xFF); // Upper byte
+    if(frame.length < 2){
+        frame.length = 2;
+    }
 }
 
 double readSpeed(const CanFrame& frame) {

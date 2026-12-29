@@ -23,3 +23,17 @@ TEST(SpeedSignalTest, WriteThenReadGivesSameSpeed) {
 
     EXPECT_DOUBLE_EQ(readSpeed(frame), 87.35);
 }
+
+TEST(SpeedSignalTest, WriteSpeedSetsLength) {
+    CanFrame frame {0x100, 0, {}};
+    writeSpeed(frame, 87);
+
+    EXPECT_EQ(frame.length, 2);
+}
+
+TEST(SpeedSignalTest, WriteSpeedKeepsLongerLength) {
+    CanFrame frame {0x100, 8, {}};
+    writeSpeed(frame, 87);
+
+    EXPECT_EQ(frame.length, 8);
+}
