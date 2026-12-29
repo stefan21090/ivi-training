@@ -8,7 +8,7 @@ set(CMAKE_CXX_EXTENSIONS OFF)
 
 add_compile_options(-Wall -Wextra -Wpedantic)
 
-add_library(vehicle STATIC src/can_frame.cpp src/speed_signal.cpp)
+add_library(vehicle STATIC src/can_frame.cpp src/speed_signal.cpp src/average_speed.cpp)
 target_include_directories(vehicle PUBLIC include)
 
 add_executable(frame_demo app/frame_demo.cpp)
@@ -29,6 +29,6 @@ FetchContent_MakeAvailable(googletest)
 enable_testing()
 include(GoogleTest)
 
-add_executable(vehicle_tests tests/can_frame_test.cpp tests/speed_signal_test.cpp)
+add_executable(vehicle_tests tests/can_frame_test.cpp tests/speed_signal_test.cpp tests/average_speed_test.cpp)
 target_link_libraries(vehicle_tests PRIVATE vehicle GTest::gtest_main)
 gtest_discover_tests(vehicle_tests)
