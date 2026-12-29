@@ -29,6 +29,6 @@ FetchContent_MakeAvailable(googletest)
 enable_testing()
 include(GoogleTest)
 
-add_executable(vehicle_tests tests/can_frame_test.cpp)
+add_executable(vehicle_tests tests/can_frame_test.cpp tests/speed_signal_test.cpp)
 target_link_libraries(vehicle_tests PRIVATE vehicle GTest::gtest_main)
 gtest_discover_tests(vehicle_tests)
