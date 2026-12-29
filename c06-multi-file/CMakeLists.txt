@@ -16,3 +16,19 @@ target_link_libraries(frame_demo PRIVATE vehicle)
 
 add_executable(speed_demo app/speed_demo.cpp)
 target_link_libraries(speed_demo PRIVATE vehicle)
+
+include(FetchContent)
+FetchContent_Declare(
+    googletest
+    GIT_REPOSITORY https://github.com/google/googletest.git
+    GIT_TAG v1.17.0
+    GIT_SHALLOW TRUE
+)
+FetchContent_MakeAvailable(googletest)
+
+enable_testing()
+include(GoogleTest)
+
+add_executable(vehicle_tests tests/can_frame_test.cpp)
+target_link_libraries(vehicle_tests PRIVATE vehicle GTest::gtest_main)
+gtest_discover_tests(vehicle_tests)
