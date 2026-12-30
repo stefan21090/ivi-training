@@ -22,6 +22,11 @@ target_link_libraries(frame_demo PRIVATE vehicle)
 add_executable(speed_demo app/speed_demo.cpp)
 target_link_libraries(speed_demo PRIVATE vehicle)
 
+find_package(Threads REQUIRED)
+
+add_executable(thread_demo app/thread_demo.cpp)
+target_link_libraries(thread_demo PRIVATE Threads::Threads)
+
 include(FetchContent)
 FetchContent_Declare(
     googletest
