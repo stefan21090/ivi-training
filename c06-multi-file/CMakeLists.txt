@@ -13,7 +13,7 @@ if(USE_ASAN)
     add_link_options(-fsanitize=address,undefined)
 endif()
 
-add_library(vehicle STATIC src/can_frame.cpp src/speed_signal.cpp src/average_speed.cpp src/startup_frames.cpp)
+add_library(vehicle STATIC src/can_frame.cpp src/speed_signal.cpp src/average_speed.cpp src/startup_frames.cpp src/frame_queue.cpp)
 target_include_directories(vehicle PUBLIC include)
 
 add_executable(frame_demo app/frame_demo.cpp)
@@ -26,6 +26,9 @@ find_package(Threads REQUIRED)
 
 add_executable(thread_demo app/thread_demo.cpp)
 target_link_libraries(thread_demo PRIVATE Threads::Threads)
+
+add_executable(queue_demo app/queue_demo.cpp)
+target_link_libraries(queue_demo PRIVATE vehicle Threads::Threads)
 
 include(FetchContent)
 FetchContent_Declare(
