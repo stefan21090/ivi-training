@@ -30,6 +30,9 @@ target_link_libraries(thread_demo PRIVATE Threads::Threads)
 add_executable(queue_demo app/queue_demo.cpp)
 target_link_libraries(queue_demo PRIVATE vehicle Threads::Threads)
 
+add_executable(display_demo app/display_demo.cpp)
+target_link_libraries(display_demo PRIVATE vehicle Threads::Threads)
+
 include(FetchContent)
 FetchContent_Declare(
     googletest
