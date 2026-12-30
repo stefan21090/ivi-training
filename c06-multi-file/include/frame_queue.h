@@ -9,6 +9,7 @@
 class FrameQueue {
     public:
     void push(const CanFrame& frame);
+    bool tryPop(CanFrame& frame);
     std::size_t size() const;
 
     private:
