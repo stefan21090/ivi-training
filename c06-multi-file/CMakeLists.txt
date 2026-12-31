@@ -19,7 +19,7 @@ if(USE_TSAN)
     add_link_options(-fsanitize=thread)
 endif()
 
-add_library(vehicle STATIC src/can_frame.cpp src/speed_signal.cpp src/average_speed.cpp src/startup_frames.cpp src/frame_queue.cpp)
+add_library(vehicle STATIC src/can_frame.cpp src/speed_signal.cpp src/average_speed.cpp src/startup_frames.cpp src/frame_queue.cpp src/can_socket.cpp)
 target_include_directories(vehicle PUBLIC include)
 
 add_executable(frame_demo app/frame_demo.cpp)
@@ -38,6 +38,9 @@ target_link_libraries(queue_demo PRIVATE vehicle Threads::Threads)
 
 add_executable(display_demo app/display_demo.cpp)
 target_link_libraries(display_demo PRIVATE vehicle Threads::Threads)
+
+add_executable(can_send app/can_send.cpp)
+target_link_libraries(can_send PRIVATE vehicle)
 
 include(FetchContent)
 FetchContent_Declare(
