@@ -13,7 +13,13 @@ if(USE_ASAN)
     add_link_options(-fsanitize=address,undefined)
 endif()
 
-add_library(vehicle STATIC src/can_frame.cpp src/speed_signal.cpp src/average_speed.cpp src/startup_frames.cpp)
+option(USE_TSAN "Build with thread sanitizer" OFF)
+if(USE_TSAN)
+    add_compile_options(-fsanitize=thread)
+    add_link_options(-fsanitize=thread)
+endif()
+
+add_library(vehicle STATIC src/can_frame.cpp src/speed_signal.cpp src/average_speed.cpp src/startup_frames.cpp src/frame_queue.cpp)
 target_include_directories(vehicle PUBLIC include)
 
 add_executable(frame_demo app/frame_demo.cpp)
@@ -21,6 +27,17 @@ target_link_libraries(frame_demo PRIVATE vehicle)
 
 add_executable(speed_demo app/speed_demo.cpp)
 target_link_libraries(speed_demo PRIVATE vehicle)
+
+find_package(Threads REQUIRED)
+
+add_executable(thread_demo app/thread_demo.cpp)
+target_link_libraries(thread_demo PRIVATE Threads::Threads)
+
+add_executable(queue_demo app/queue_demo.cpp)
+target_link_libraries(queue_demo PRIVATE vehicle Threads::Threads)
+
+add_executable(display_demo app/display_demo.cpp)
+target_link_libraries(display_demo PRIVATE vehicle Threads::Threads)
 
 include(FetchContent)
 FetchContent_Declare(
@@ -34,6 +51,6 @@ FetchContent_MakeAvailable(googletest)
 enable_testing()
 include(GoogleTest)
 
-add_executable(vehicle_tests tests/can_frame_test.cpp tests/speed_signal_test.cpp tests/average_speed_test.cpp tests/startup_frames_test.cpp)
+add_executable(vehicle_tests tests/can_frame_test.cpp tests/speed_signal_test.cpp tests/average_speed_test.cpp tests/startup_frames_test.cpp tests/frame_queue_test.cpp)
 target_link_libraries(vehicle_tests PRIVATE vehicle GTest::gtest_main)
 gtest_discover_tests(vehicle_tests)
