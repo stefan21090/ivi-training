@@ -11,11 +11,13 @@ class FrameQueue {
     public:
     void push(const CanFrame& frame);
     bool tryPop(CanFrame& frame);
-    void waitPop(CanFrame& frame);
+    bool waitPop(CanFrame& frame);
+    void close();
     std::size_t size() const;
 
     private:
     std::queue<CanFrame> frames_;
     mutable std::mutex mutex_;
     std::condition_variable frameReady_;
+    bool closed_ = false;
 };

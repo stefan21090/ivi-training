@@ -13,18 +13,17 @@ void receiveSpeed(FrameQueue& queue){
         writeSpeed(frame, i*10);
         queue.push(frame);
     }
+    queue.close();
 }
 
 void showSpeed(FrameQueue& queue){
     CanFrame frame;
-    int received=0, questions=0;
-    for (;received<5; questions++){
-        queue.tryPop(frame);
-        queue.waitPop(frame);
+    int received=0;
+    while (queue.waitPop(frame)){
         received++;
         std::cout << "Velocita: " << readSpeed(frame) << " km/h\n";
     }
-    std::cout << "Domande alla coda: " << questions << "\n";
+    std::cout << "Trame ricevute: " << received << "\n";
 }
 
 int main(){

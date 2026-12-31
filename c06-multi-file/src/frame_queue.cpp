@@ -21,11 +21,21 @@ bool FrameQueue::tryPop(CanFrame& frame){
     return true;
 }
 
-void FrameQueue::waitPop(CanFrame& frame){
+bool FrameQueue::waitPop(CanFrame& frame){
     std::unique_lock<std::mutex> lock(mutex_);
-    while(frames_.empty()){
+    while(frames_.empty() && !closed_){
         frameReady_.wait(lock); //finchè la fila è vuota, dormi
+    }
+    if(frames_.empty()){
+        return false;
     }
     frame = frames_.front();
     frames_.pop();
+    return true;
+}
+
+void FrameQueue::close(){
+    std::lock_guard<std::mutex> lock(mutex_);
+    closed_=true;
+    frameReady_.notify_all();
 }
