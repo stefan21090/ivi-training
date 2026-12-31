@@ -13,6 +13,12 @@ if(USE_ASAN)
     add_link_options(-fsanitize=address,undefined)
 endif()
 
+option(USE_TSAN "Build with thread sanitizer" OFF)
+if(USE_TSAN)
+    add_compile_options(-fsanitize=thread)
+    add_link_options(-fsanitize=thread)
+endif()
+
 add_library(vehicle STATIC src/can_frame.cpp src/speed_signal.cpp src/average_speed.cpp src/startup_frames.cpp src/frame_queue.cpp)
 target_include_directories(vehicle PUBLIC include)
 

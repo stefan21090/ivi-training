@@ -2,3 +2,4 @@ build/
 *.o
 .vscode/
 build-asan/
+build-tsan/
