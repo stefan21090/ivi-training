@@ -14,6 +14,7 @@ public:
 
     bool isOpen() const;
     bool send(const CanFrame& frame);
+    bool receive(CanFrame& frame);
 
 private:
     int socket_ = -1;  // -1 = chiuso

@@ -61,3 +61,17 @@ bool CanSocket::send(const CanFrame& frame) {
     }
     return true;
 }
+
+bool CanSocket::receive(CanFrame& frame) {
+    can_frame raw{};
+    ssize_t received = read(socket_, &raw, sizeof(raw));
+    if (received == -1){
+        return false;
+    }
+    frame.id = raw.can_id;
+    frame.length = raw.len;
+    for (int i=0; i < frame.length; i++){
+        frame.data[i] = raw.data[i];
+    }
+    return true;
+}

@@ -42,6 +42,9 @@ target_link_libraries(display_demo PRIVATE vehicle Threads::Threads)
 add_executable(can_send app/can_send.cpp)
 target_link_libraries(can_send PRIVATE vehicle)
 
+add_executable(can_receive app/can_receive.cpp)
+target_link_libraries(can_receive PRIVATE vehicle)
+
 include(FetchContent)
 FetchContent_Declare(
     googletest
