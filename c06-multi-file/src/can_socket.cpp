@@ -7,6 +7,7 @@
 #include <net/if.h>
 #include <sys/socket.h>
 #include <unistd.h>
+#include <sys/time.h>
 
 CanSocket::CanSocket(const std::string& interfaceName) {
     // 1. Chiede a Linux un collegamento CAN: riceve un numero
@@ -26,6 +27,10 @@ CanSocket::CanSocket(const std::string& interfaceName) {
         close(number);
         return;
     }
+
+    // read aspetta al massimo 100 ms, poi restituisce -1
+    timeval timeout{0, 100000};
+    setsockopt(number, SOL_SOCKET, SO_RCVTIMEO, &timeout, sizeof(timeout));
 
     // 3. Tutto riuscito: conserva il numero
     socket_ = number;
