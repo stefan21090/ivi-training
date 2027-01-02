@@ -60,3 +60,8 @@ include(GoogleTest)
 add_executable(vehicle_tests tests/can_frame_test.cpp tests/speed_signal_test.cpp tests/average_speed_test.cpp tests/startup_frames_test.cpp tests/frame_queue_test.cpp)
 target_link_libraries(vehicle_tests PRIVATE vehicle GTest::gtest_main)
 gtest_discover_tests(vehicle_tests)
+
+find_package(Qt6 REQUIRED COMPONENTS Widgets)
+
+add_executable(speed_window app/speed_window.cpp)
+target_link_libraries(speed_window PRIVATE vehicle Qt6::Widgets Threads::Threads)
